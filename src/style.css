@@ -335,3 +335,63 @@ video {
     margin: 0 auto;
   }
 }
+
+/* ── 기능 통합용 최소 UI: 추후 전체 UI 리디자인 예정 ───────────── */
+.environment-card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: min(600px, calc(100% - 32px));
+  margin: 0 auto 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.environment-card div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.environment-card strong[data-status="ok"] { color: #7ddf9a; }
+.environment-card strong[data-status="bad"] { color: #ff8a80; }
+
+#environment-help {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.privacy-note {
+  width: min(600px, calc(100% - 48px));
+  margin: 10px auto 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-align: center;
+  line-height: 1.45;
+}
+
+.camera-actions {
+  gap: 10px;
+}
+
+.camera-actions .btn {
+  flex: 1 1 150px;
+  max-width: 220px;
+  padding-inline: 24px;
+}
+
+@media (max-width: 420px) {
+  .environment-card {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-wrap {
+    flex-wrap: wrap;
+  }
+}

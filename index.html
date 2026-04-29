@@ -18,6 +18,18 @@
       <h1>인생네컷</h1>
     </header>
 
+    <section class="environment-card" aria-label="실행 환경 상태">
+      <div>
+        <span>Secure Context</span>
+        <strong id="secure-status">확인 중</strong>
+      </div>
+      <div>
+        <span>Camera API</span>
+        <strong id="camera-api-status">확인 중</strong>
+      </div>
+      <p id="environment-help"></p>
+    </section>
+
     <div class="camera-wrap">
       <video id="video" autoplay playsinline muted></video>
 
@@ -55,6 +67,13 @@
         <option value="15">15컷</option>
         <option value="16">16컷</option>
       </select>
+
+      <label for="timer-seconds">타이머</label>
+      <select id="timer-seconds" aria-label="타이머 초">
+        <option value="3" selected>3초</option>
+        <option value="5">5초</option>
+        <option value="10">10초</option>
+      </select>
     </div>
 
     <!-- 진행 상태 -->
@@ -63,8 +82,11 @@
       <p id="progress-text" class="progress-text"></p>
     </div>
 
+    <p class="privacy-note">사진은 서버로 업로드되지 않고 브라우저 안에서만 처리됩니다.</p>
+
     <div class="camera-actions">
-      <button id="start-btn" class="btn btn-primary">촬영 시작</button>
+      <button id="camera-start-btn" class="btn btn-ghost">카메라 시작</button>
+      <button id="start-btn" class="btn btn-primary" disabled>촬영 시작</button>
     </div>
   </div>
 
@@ -84,7 +106,7 @@
         <label class="control-label">레이아웃</label>
         <div class="toggle-group">
           <button class="toggle active" data-layout="strip">세로 스트립</button>
-          <button class="toggle" data-layout="grid">2×2 그리드</button>
+          <button class="toggle" data-layout="grid">그리드</button>
         </div>
       </div>
 
