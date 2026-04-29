@@ -1,0 +1,23 @@
+# 의존성
+node_modules/
+
+# 빌드 결과
+dist/
+
+# SSL 인증서 (절대 커밋 금지 — 개인키 포함)
+certs/
+
+# 내부 도구 상태
+.omc/
+
+# macOS
+.DS_Store
+
+# 환경 변수
+.env
+.env.local
+.env.*.local
+
+# 에디터
+.vscode/
+.idea/

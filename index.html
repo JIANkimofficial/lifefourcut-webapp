@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="/manifest.json" />
+  <title>인생네컷</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+
+  <!-- 카메라 화면 -->
+  <div id="screen-camera" class="screen active">
+    <header class="app-header">
+      <h1>인생네컷</h1>
+    </header>
+
+    <div class="camera-wrap">
+      <video id="video" autoplay playsinline muted></video>
+
+      <!-- 권한 오류 -->
+      <div id="permission-error" class="overlay-msg hidden">
+        <p class="overlay-icon">📷</p>
+        <p id="permission-error-text">카메라 권한이 필요합니다</p>
+        <button id="retry-btn" class="btn btn-ghost">다시 시도</button>
+      </div>
+
+      <!-- 카운트다운 오버레이 -->
+      <div id="countdown-overlay" class="countdown-overlay hidden">
+        <span id="countdown-number"></span>
+      </div>
+
+      <!-- 촬영 플래시 -->
+      <div id="flash" class="flash hidden"></div>
+    </div>
+
+    <!-- 촬영 설정 -->
+    <div class="settings-wrap">
+      <label for="shot-count">촬영 컷 수</label>
+      <select id="shot-count" aria-label="촬영 컷 수">
+        <option value="4" selected>4컷</option>
+        <option value="5">5컷</option>
+        <option value="6">6컷</option>
+        <option value="7">7컷</option>
+        <option value="8">8컷</option>
+        <option value="9">9컷</option>
+        <option value="10">10컷</option>
+        <option value="11">11컷</option>
+        <option value="12">12컷</option>
+        <option value="13">13컷</option>
+        <option value="14">14컷</option>
+        <option value="15">15컷</option>
+        <option value="16">16컷</option>
+      </select>
+    </div>
+
+    <!-- 진행 상태 -->
+    <div class="progress-wrap">
+      <div id="progress-dots" class="progress-dots" aria-label="촬영 진행률"></div>
+      <p id="progress-text" class="progress-text"></p>
+    </div>
+
+    <div class="camera-actions">
+      <button id="start-btn" class="btn btn-primary">촬영 시작</button>
+    </div>
+  </div>
+
+  <!-- 결과 화면 -->
+  <div id="screen-result" class="screen hidden">
+    <header class="app-header">
+      <button id="retake-btn" class="btn-back">← 다시 촬영</button>
+      <h1>촬영 완료!</h1>
+    </header>
+
+    <div class="result-preview-wrap">
+      <canvas id="result-canvas"></canvas>
+    </div>
+
+    <div class="result-controls">
+      <div class="control-group">
+        <label class="control-label">레이아웃</label>
+        <div class="toggle-group">
+          <button class="toggle active" data-layout="strip">세로 스트립</button>
+          <button class="toggle" data-layout="grid">2×2 그리드</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label class="control-label">파일 포맷</label>
+        <div class="toggle-group">
+          <button class="toggle active" data-format="png">PNG</button>
+          <button class="toggle" data-format="jpg">JPG</button>
+        </div>
+      </div>
+
+      <button id="download-btn" class="btn btn-primary">다운로드</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
